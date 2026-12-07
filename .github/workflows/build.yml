@@ -6,8 +6,11 @@ jobs:
     container: devkitpro/devkita64
     steps:
       - uses: actions/checkout@v4
-      - run: make
+      - run: |
+          ls -R
+          cd "$(dirname "$(find . -name Makefile | head -n1)")"
+          make
       - uses: actions/upload-artifact@v4
         with:
           name: switchinfo
-          path: switchinfo.nro
+          path: "**/switchinfo.nro"
